@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "computedAt": 1774578299233,
+  "entries": [
+    {
+      "id": "mem-0",
+      "content": "# Project Memory Index\n\n- [EFT Wannab React Rewrite](project_eft_react.md) — React+TS rewrite in `eft-react/`, Vite+Zustand+Tailwind v4, all 5 pages + common components complete, dev server at :5173\n",
+      "summary": "# Project Memory Index",
+      "category": "memory",
+      "confidence": 0.5,
+      "words": [
+        "project",
+        "memory",
+        "index",
+        "eft",
+        "wannab",
+        "react",
+        "rewrite",
+        "project",
+        "eft",
+        "react",
+        "react",
+        "rewrite",
+        "eft",
+        "react",
+        "vite",
+        "zustand",
+        "tailwind",
+        "all",
+        "pages",
+        "common",
+        "components",
+        "complete",
+        "dev",
+        "server",
+        "5173"
+      ]
+    }
+  ]
+}

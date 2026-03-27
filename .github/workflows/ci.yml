@@ -1,0 +1,78 @@
+# CI pipeline for EFT Wannab React app
+# Runs on push to main and on pull requests targeting main.
+# Jobs run in parallel: one builds and uploads the dist artifact,
+# the other performs a TypeScript type-check with no build output.
+
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+# Limit to one concurrent run per ref; cancel in-progress runs for PRs.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # -----------------------------------------------------------------------
+  # build
+  # Installs dependencies, runs `npm run build` (tsc -b + vite build),
+  # and uploads the resulting dist/ directory as a workflow artifact.
+  # -----------------------------------------------------------------------
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-output
+          path: dist/
+          # Retain for 7 days; adjust as needed.
+          retention-days: 7
+
+  # -----------------------------------------------------------------------
+  # lint-types
+  # Runs tsc --noEmit for a fast type-check pass that produces no files.
+  # Runs in parallel with the build job.
+  # -----------------------------------------------------------------------
+  lint-types:
+    name: Type Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript type check
+        run: npx tsc --noEmit
